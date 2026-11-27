@@ -22,9 +22,9 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository repository;
 
     @Override
-    public Flux<Product> list(String category, BigDecimal maxPrice, Integer page, Integer size) {
-        int p = (page == null || page < 0) ? 0 : page;
-        int s = (size == null || size <= 0) ? 10 : size;
+    public Flux<Product> list(String category, BigDecimal maxPrice, int page, int size) {
+        int p = page < 0 ? 0 : page;
+        int s = size <= 0 ? 10 : size;
 
         return repository.findAll()
                 .filter(e -> category == null || category.equalsIgnoreCase(e.getCategory()))
