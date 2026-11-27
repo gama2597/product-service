@@ -1,6 +1,4 @@
-
 package com.splitcart.product.model;
-
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -8,10 +6,8 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-
 /*
- * @Document vincula esta clase con la colección "products" de MongoDB.
- * Lombok genera getters, setters y constructores para evitar código repetitivo.
+Agregar las anotaciones necesarias para que esta clase sea un documento de MongoDB, uso de lombok para getters, setters y constructor sin argumentos
  */
 @Data
 @NoArgsConstructor
