@@ -26,17 +26,26 @@ public class ProductsApiDelegateImpl implements ProductsApiDelegate {
   @Override
   public Mono<ResponseEntity<Flux<Product>>> listProducts(
       String category, BigDecimal maxPrice, Integer page, Integer size, ServerWebExchange exchange) {
-    return Mono.just(ResponseEntity.ok(service.list(category,maxPrice,page,size)));
+
+    int currentPage = page == null ? 0 : page;
+    int pageSize = size == null ? 10 : size;
+    return Mono.just(ResponseEntity.ok(service.list(category, maxPrice, currentPage, pageSize)));
   }
 
   @Override
   public Mono<ResponseEntity<Product>> getProductById(String id, ServerWebExchange exchange) {
-    return null;
+
+    return service
+        .getById(id)
+        .map(ResponseEntity::ok)
+        .defaultIfEmpty(ResponseEntity.notFound().build());
   }
 
   @Override
   public Mono<ResponseEntity<Flux<Availability>>> getAvailability(
       String ids, ServerWebExchange exchange) {
-    return null;
+
+    List<String> skus = Arrays.asList(ids.split(","));
+    return Mono.just(ResponseEntity.ok(service.availability(skus)));
   }
 }

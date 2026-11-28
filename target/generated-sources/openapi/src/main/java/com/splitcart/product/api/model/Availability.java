@@ -18,7 +18,7 @@ import jakarta.annotation.Generated;
  * Availability
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-11-27T17:39:31.299029800-05:00[America/Lima]", comments = "Generator version: 7.7.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-11-27T19:09:53.647278400-05:00[America/Lima]", comments = "Generator version: 7.7.0")
 public class Availability {
 
   private String sku;
